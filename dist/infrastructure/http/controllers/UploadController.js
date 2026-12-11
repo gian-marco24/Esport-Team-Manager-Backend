@@ -15,7 +15,7 @@ export class UploadController {
             }
             // Upload file buffer directly to Cloudinary
             const uploadStream = cloudinary.uploader.upload_stream({
-                folder: 'urs_gamara_screenshots',
+                folder: 'completos_gaming_screenshots',
                 resource_type: 'image',
             }, (error, result) => {
                 if (error || !result) {

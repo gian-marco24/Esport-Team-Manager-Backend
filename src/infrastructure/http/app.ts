@@ -17,7 +17,7 @@ app.use(express.json());
 app.get(['/', '/api', '/health', '/api/health'], (_req, res) => {
   res.json({
     status: 'ok',
-    team: 'URS Gamara Management Service',
+    team: 'Completos Gaming Management Service',
     architecture: 'Hexagonal',
     timestamp: new Date().toISOString(),
   });

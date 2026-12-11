@@ -4,7 +4,7 @@ import app from './infrastructure/http/app.js';
 const PORT = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
     app.listen(PORT, () => {
-        console.log(`🚀 URS Gamara Backend Server listening on http://localhost:${PORT}`);
+        console.log(`🚀 Completos Gaming Backend Server listening on http://localhost:${PORT}`);
     });
 }
 export { express };
