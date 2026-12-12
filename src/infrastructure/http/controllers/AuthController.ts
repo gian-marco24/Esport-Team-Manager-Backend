@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { RegisterUserUseCase } from '../../../application/use-cases/RegisterUserUseCase.js';
 import { InMemoryUserRepository } from '../../repositories/InMemoryUserRepository.js';
-import { adminAuth } from '../../config/firebaseAdmin.js';
+import { getAdminAuth } from '../../config/firebaseAdmin.js';
 
 const userRepository = new InMemoryUserRepository();
 const registerUseCase = new RegisterUserUseCase(userRepository);
@@ -51,6 +51,7 @@ export class AuthController {
         return;
       }
 
+      const adminAuth = await getAdminAuth();
       if (!adminAuth) {
         res.status(200).json({
           success: false,

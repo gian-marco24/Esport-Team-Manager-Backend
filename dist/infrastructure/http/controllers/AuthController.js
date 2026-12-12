@@ -1,6 +1,6 @@
 import { RegisterUserUseCase } from '../../../application/use-cases/RegisterUserUseCase.js';
 import { InMemoryUserRepository } from '../../repositories/InMemoryUserRepository.js';
-import { adminAuth } from '../../config/firebaseAdmin.js';
+import { getAdminAuth } from '../../config/firebaseAdmin.js';
 const userRepository = new InMemoryUserRepository();
 const registerUseCase = new RegisterUserUseCase(userRepository);
 export class AuthController {
@@ -45,6 +45,7 @@ export class AuthController {
                 res.status(403).json({ success: false, message: 'No se puede eliminar la cuenta del CEO / Propietario' });
                 return;
             }
+            const adminAuth = await getAdminAuth();
             if (!adminAuth) {
                 res.status(200).json({
                     success: false,
